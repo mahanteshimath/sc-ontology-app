@@ -42,7 +42,10 @@ environment_variables:
 
 install:
   commands:
-    - ["npm", "ci", "--include=dev"]
+    # onnxruntime-node (via @huggingface/transformers) downloads optional CUDA binaries from
+    # nuget at install time; the build sandbox has no egress, and the bundled CPU binaries are
+    # all this app uses.
+    - ["env", "ONNXRUNTIME_NODE_INSTALL=skip", "npm", "ci", "--include=dev"]
 
 build:
   commands:
