@@ -20,6 +20,13 @@ USE ROLE ACCOUNTADMIN;
 USE DATABASE SUPPLY_CHAIN;
 USE SCHEMA GOVERNANCE;
 
+-- Normally created by scripts/analyst-parity.mjs; created here so a fresh rebuild does not depend on that run.
+CREATE TABLE IF NOT EXISTS ANALYST_PARITY_RESULT (
+  run_at TIMESTAMP_LTZ, question_id STRING, persona_role STRING, question STRING,
+  should_answer BOOLEAN, expected_metric_ids STRING, analyst_sql STRING, metrics_found STRING,
+  executed BOOLEAN, status STRING, detail STRING, latency_ms NUMBER, verified_query_used STRING)
+  COMMENT = 'Cortex Analyst graded against the governed eval set, per persona role. Written by scripts/analyst-parity.mjs.';
+
 CREATE OR REPLACE VIEW V_IMPACT_SCORECARD
   COMMENT = 'Measured outcomes of the governed ontology, one row per claim, each with its source object and a MEASURED/ASSUMPTION basis label. Recomputed on read.'
 AS

@@ -94,7 +94,6 @@ const FILES = [
   { file: "12_ontology_hierarchy.sql", phase: "increment", note: "declared drill paths, validated against the view and the data — MUST follow 01, which adds CALENDAR" },
   { file: "14_agent_eval_run.sql",     phase: "increment", note: "where scripts/eval.mjs records a scored run of the 60 questions" },
   { file: "15_agent_parity.sql",       phase: "increment", note: "where scripts/parity.mjs records the agent-vs-application comparison" },
-  { file: "17_impact_scorecard.sql",   phase: "increment", note: "measured outcomes in one view, each labelled MEASURED or ASSUMPTION - needs 13-16" },
   { file: "18_scor_alignment.sql",     phase: "increment", note: "every governed metric mapped to SCOR, with an honest alignment grade" },
   { file: "19_trust_signals.sql",      phase: "increment", note: "certification tags, DMFs on every fact, V_TRUST_SIGNALS - the badge beside every answer" },
   { file: "20_mcp_server.sql",         phase: "increment", note: "Snowflake-managed MCP server: governed_metric (caller's rights), the agent, contract search" },
@@ -105,7 +104,10 @@ const FILES = [
   { file: "25_cortex_analyst_bridge.sql", phase: "increment", note: "Cortex Analyst SQL generator (owner's rights, SQL text only) - MUST follow 24" },
   { file: "26_masking.sql",            phase: "increment", note: "MP_COST_USD masking + SC_SENSITIVITY tag on unit/landed cost columns" },
   { file: "27_source_systems.sql",     phase: "increment", note: "ERP/portal/TMS/CRM/IoT source presentations and the live definition spread" },
+  // 17 reads 27's V_SOURCE_DEFINITION_SPREAD, so it runs after 27 despite its number.
+  { file: "17_impact_scorecard.sql",   phase: "increment", note: "measured outcomes in one view, each labelled MEASURED or ASSUMPTION - needs 13-16 and 27" },
   { file: "28_persona_user_map.sql",   phase: "increment", note: "SPCS caller -> persona mapping; unmapped callers are refused, never served as the app" },
+  { file: "29_app_grants.sql",         phase: "increment", note: "grants the app needs that earlier files never issued (steward views, question log, governance tables)" },
   { file: "90_verify_base.sql",        phase: "verify", note: "splice anchors, registry shape, THE DRIFT GATE" },
   { file: "91_verify_personas.sql",    phase: "verify", note: "EU row scope is genuinely filtering" },
   { file: "92_verify_counts.sql",      phase: "verify", note: "row counts, snapshot cardinality, data shape" },
